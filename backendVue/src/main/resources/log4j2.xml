@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Configuration>
+<Configuration xmlns="http://logging.apache.org/log4j/2.0/config">
+	<Properties>
+		<Property name="layoutPattern">%d [%-5level][%t][%X{trace.id}][%C][%L] %m%n</Property>	
+		<Property name="logPath">${sys:user.home}/backendVue/logs</Property>
+    	<Property name="logBakPath">${logPath}/archive</Property>
+	</Properties>
+	
+	<Appenders>
+		<Console name="console" target="SYSTEM_OUT">
+			<PatternLayout pattern="${layoutPattern}"/>
+			<RegexFilter regex="(?s).*==>.*" onMatch="DENY" onMismatch="NEUTRAL" useRawMsg="true"/>
+		</Console>
+		<RollingFile name="file" fileName="${logPath}/console.log" filePattern="${logBakPath}/console.%d{yyyy-MM-dd}.log">
+			<PatternLayout pattern="${layoutPattern}"/>
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+			</Policies>
+			<DefaultRolloverStrategy>
+                <Delete basePath="${logBakPath}">
+                    <IfAccumulatedFileCount exceeds="30"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+		</RollingFile>
+	</Appenders>
+	
+	<Loggers>
+		<Logger name="org.springframework"  	   			 level="ERROR" additivity="false"/>
+		<Logger name="_org.springframework" 	   			 level="ERROR" additivity="false"/>
+		<Logger name="org.apache" 				   			 level="off"   additivity="false"/>
+		<Logger name="org.apache.juli" 			   			 level="off"   additivity="false"/>
+		<Logger name="java.rmi" 				   			 level="off"   additivity="false"/>
+		<Logger name="sun.rmi" 					   			 level="off"   additivity="false"/>
+		<Logger name="javax.management.remote.rmi" 			 level="off"   additivity="false"/>
+		<Logger name="lk.springboot.SpringbootSampleStarter" level="off"   additivity="false"/>
+		<Logger name="com.zaxxer.hikari" 					 level="off"   additivity="false"/>
+		<Logger name="org.mybatis"		 					 level="off"   additivity="false"/>
+		<Logger name="jdbc.connection"		 				 level="off"   additivity="false"/>
+		<Logger name="jdbc.audit"			 				 level="off"   additivity="false"/>
+		<Logger name="jdbc.sqlonly"			 				 level="off"   additivity="false"/>
+		<Logger name="jdbc.resultset"			 			 level="off"   additivity="false"/>
+		<Logger name="jdbc.resultsettable"		 			 level="off"   additivity="false"/>
+		<Logger name="log4jdbc"					 			 level="off"   additivity="false"/>
+		<Root level="INFO" additivity="false">
+		  <AppenderRef ref="console"/>
+		</Root>
+	</Loggers>
+</Configuration>

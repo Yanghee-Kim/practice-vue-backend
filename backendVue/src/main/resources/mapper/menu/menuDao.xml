@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="menuDao">
+    <select id="selectList" resultType="hmap">
+		 SELECT m.menu_id
+		 	  , m.menu_name
+		      , m.path
+		      , m.component_key
+		      , m.sort_no
+		    FROM menu m
+		    LEFT OUTER JOIN role_menu rm
+		      ON rm.menu_id   = m.menu_id
+		   WHERE rm.role_code = #{role_code}
+		     AND m.is_active  = true
+		   ORDER BY m.sort_no asc
+    </select>
+</mapper>

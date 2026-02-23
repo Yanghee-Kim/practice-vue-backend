@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: backendVue
+
+#  datasource:
+#    driver-class-name: org.postgresql.Driver
+#    url: jdbc:postgresql://localhost:5432/postgres?currentSchema=practice
+#    username: postgres
+#    password: 1234
+    
+  datasource:
+    driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
+    url: jdbc:log4jdbc:postgresql://localhost:5432/postgres?currentSchema=practice
+    username: postgres
+    password: 1234
+  
+  jackson:
+    time-zone: Asia/Seoul
+
+mybatis:
+  mapper-locations: classpath:/mapper/**/*Dao.xml
+  config-location: classpath:/mapper/mybatis-config.xml
+
+#logging:
+#  level:
+#    root: info
+#    com.practice.backendVue: info
+#    org.mybatis: debug
+#    org.apache.ibatis: debug
+#    org.springframework.jdbc.datasource: debug
+#    jdbc.sqlonly: debug
+#    jdbc.sqltiming: debug
+#    jdbc.audit: off
+#    jdbc.resultset: off
+#    jdbc.connection: off

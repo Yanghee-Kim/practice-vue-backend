@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="authDao">
+	<select id="selectLoginUser" resultType="hmap">
+		SELECT user_id
+			 , login_id
+			 , login_pw
+			 , user_nm
+			 , user_role
+		  FROM users
+		 WHERE login_id = #{login_id}
+		   AND use_yn = 'Y'
+	</select>
+</mapper>

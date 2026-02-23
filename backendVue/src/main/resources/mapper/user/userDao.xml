@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="userDao">
+    <select id="selectList" resultType="hmap">
+        SELECT user_id
+        	 , login_id
+        	 , user_nm
+        	 , user_hp_no
+        	 , user_role
+        	 , use_yn
+        	 , reg_id
+        	 , reg_dtm
+        	 , upd_id
+        	 , upd_dtm
+	      FROM practice.users
+	     ORDER BY reg_dtm
+    </select>
+    
+    <insert id="insertUser" parameterType="hmap">
+	    INSERT INTO practice.users (
+	        login_id,
+	        login_pw,
+	        user_nm,
+	        user_hp_no,
+	        user_role,
+	        use_yn,
+	        reg_id,
+	        reg_dtm
+	    ) VALUES (
+	        #{login_id},
+	        #{login_pw},
+	        #{user_nm},
+	        #{user_hp_no},
+	        #{user_role},
+	        #{use_yn},
+	        'SYSTEM',
+	        NOW()
+	    )
+	</insert>
+	
+	<update id="updateUser" parameterType="hmap">
+	    UPDATE practice.users
+	    SET
+	        user_nm    = #{user_nm},
+	        user_hp_no = #{user_hp_no},
+	        user_role  = #{user_role},
+	        use_yn     = #{use_yn},
+	        upd_id     = 'SYSTEM',
+	        upd_dtm    = NOW()
+	  WHERE user_id = #{user_id}
+	</update>
+	
+	<delete id="deleteUser" parameterType="Integer">
+	    DELETE FROM practice.users
+	    WHERE user_id = #{user_id}
+	</delete>
+</mapper>
